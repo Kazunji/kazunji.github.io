@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
 /* VOICE: cartaz de bloco de rua, alegre e direto, para aluno achar o ensaio e o toque rápido
    IDEA: lambe-lambe dos posts do Kazunji: etiquetas brancas recortadas sobre campos de cor chapada
@@ -47,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .topo{position:sticky;top:0;z-index:20;background:var(--preto);color:var(--branco)}
 .topo .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;text-decoration:none}
-.logo img{height:38px;align-self:center}
+.logo img{width:46px;height:46px;align-self:center;border-radius:50%;background:#fff;padding:2px;object-fit:cover;box-shadow:0 0 0 2px var(--verm)}
 .logo b{font-family:var(--tit);font-size:30px;font-weight:400;color:var(--ama);letter-spacing:.02em}
 .logo span{font-size:13px;color:#cfc7ba}
 .abas{display:flex;gap:4px}
@@ -200,6 +201,38 @@ details.passou .ev{opacity:.55}
 .fila button[aria-current=true]{background:#2c2823;color:var(--ama)}
 .fila .nn{width:22px;color:#9c9387;font-size:13px;text-align:right;flex:none}
 @media(max-width:760px){.pinfo{grid-template-columns:minmax(0,1fr)}}
+.pl{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid #3a352f;background:transparent;color:var(--branco);font-weight:800;font-size:14px;white-space:nowrap}
+.pl.am{background:var(--ama);border-color:var(--ama);color:var(--preto)}
+.pl .ic{width:17px;height:17px}
+.lista .x{display:flex;gap:6px;align-items:center;justify-content:flex-end;width:auto}
+@media(max-width:600px){.pl span{display:none}.pl{padding:6px 10px}}
+.ouvinte{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#1d1a17;color:var(--branco);border-top:3px solid var(--ama);box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+.ouvinte[hidden]{display:none}
+.ouvinte .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding-top:10px;padding-bottom:10px}
+.ouvinte img{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px}
+.ouvinte b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ouvinte .oi span{font-size:13px;color:#bdb4a6}
+.ouvinte .oc{display:flex;gap:4px;align-items:center}
+.ouvinte .oc .grande{width:48px;height:48px;background:var(--ama);color:var(--preto)}
+.ouvinte .barra{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:12px;color:#bdb4a6}
+.ouvinte input[type=range]{flex:1;accent-color:var(--ama);height:24px}
+.ouvinte .aviso{grid-column:1/-1;font-size:13px;color:var(--ama);margin:0}
+body.tocando{padding-bottom:120px}
+.apoio{background:var(--ama);color:var(--preto)}
+.apoio .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.apoio h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 10px}
+.apoio p{max-width:56ch;margin:0 0 16px;font-size:17px}
+.apoio .selo{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;float:right;margin:0 0 10px 16px;box-shadow:0 0 0 3px var(--preto)}
+.pix{display:block;width:100%;background:#fff;border:2px solid var(--preto);padding:10px 12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;margin:0 0 12px;resize:none;color:var(--preto)}
+.qr{background:#fff;padding:14px;box-shadow:8px 8px 0 var(--preto);text-align:center;max-width:300px;justify-self:center;width:100%}
+.qr svg{display:block;width:100%;height:auto}
+.qr small{display:block;margin-top:8px;font-weight:600}
+.spot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:center;margin:44px 0 8px;padding-top:34px;border-top:2px solid #2c2823}
+.spot h3{font-size:clamp(28px,3.4vw,40px);margin:12px 0 8px}
+.spot p{color:#d8d0c3;margin:0 0 16px;max-width:46ch}
+.spot iframe{width:100%;height:352px;border:0;border-radius:12px;background:#221f1b}
+@media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.apoio .wrap{grid-template-columns:minmax(0,1fr)}.apoio .selo{width:64px;height:64px}}
 .amostra{font-size:13px;background:var(--azul);color:var(--branco);text-align:center;padding:6px 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -207,10 +240,11 @@ details.passou .ev{opacity:.55}
 <body>
 <div id="app"><div class="carregando"><div><div class="pulso"><i></i><i></i><i></i></div><p class="tit" style="font-size:26px">Afinando os tambores</p></div></div></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Vídeo"></div>
+<div class="ouvinte" id="ouvinte" hidden aria-label="Tocando agora"></div>
 <script>
 {
 /* ======= AJUSTES RÁPIDOS ======= */
-const LOGO_URL = '';   // endereço público de uma imagem da logo (PNG). Vazio: mostra o nome em letras.
+const LOGO_URL = 'data:image/jpeg;base64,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';   // endereço público de uma imagem da logo (PNG). Vazio: mostra o nome em letras.
 
 /* ======= ENDEREÇO DO APPS SCRIPT (de onde vêm agenda e vídeos) ======= */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwnlvvxYsYpzzZgCuyPX1dpwwPV8lFFSX2IdVwRU7fc8KGi-Tcj6HgFlaivyN_ue8sfDw/exec';
@@ -232,7 +266,10 @@ const ICON = {
   grade:'<rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="7"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/>',
   lista:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
   insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
-  rota:'<path d="M3 11 21 3l-8 18-2-8z"/>'
+  rota:'<path d="M3 11 21 3l-8 18-2-8z"/>',
+  fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+  pausa:'<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/>',
+  copia:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
 const ic = (n, cls) => '<svg class="' + (cls || 'ic') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -311,7 +348,7 @@ function montar() {
     '<a class="logo" href="#" data-a="aba" data-v="agenda">' + (LOGO_URL ? '<img src="' + esc(LOGO_URL) + '" alt="">' : '') + '<b>KAZUNJI</b><span>área dos alunos</span></a>' +
     '<nav class="abas" role="tablist"><button role="tab" data-a="aba" data-v="agenda" aria-selected="' + (S.aba === 'agenda') + '">Agenda</button><button role="tab" data-a="aba" data-v="toques" aria-selected="' + (S.aba === 'toques') + '">Toques</button></nav>' +
     '<a class="eu lk" href="' + esc(S.d.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram do Kazunji">' + ic('insta') + '</a>' +
-    '</div></header><main id="conteudo"></main>' +
+    '</div></header><main id="conteudo"></main>' + apoio() +
     '<footer class="rod"><div class="wrap"><span>Bloco Kazunji · área dos alunos</span><a class="lk" href="' + esc(S.d.instagram) + '" target="_blank" rel="noopener">' + ic('insta') + ' @kazunji</a></div></footer>';
   render();
 }
@@ -319,6 +356,28 @@ function render() {
   document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === S.aba));
   document.getElementById('conteudo').innerHTML = S.aba === 'agenda' ? agenda() : toques();
   if (S.aba === 'agenda') ligarLinha();
+}
+
+/* ---------- APOIO (Pix) ---------- */
+const PIX = '00020101021126360014br.gov.bcb.pix0114+55119979686135204000053039865802BR5925MAURICIO ALVES DE OLIVEIR6009SAO PAULO622905251KAYWQVETFYC02WEHF97WTXRQ63048C79';
+function qrSvg() {
+  try { const q = qrcode(0, 'M'); q.addData(PIX); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: 'QR code do Pix do Bloco Kazunji' }); }
+  catch (e) { return '<p style="font-size:14px">Use o código Pix copia e cola ao lado.</p>'; }
+}
+function apoio() {
+  return '<section class="apoio band" id="apoie"><div class="wrap"><div>' +
+    (LOGO_URL ? '<img class="selo" src="' + LOGO_URL + '" alt="Símbolo do Bloco Kazunji">' : '') +
+    '<span class="etq p">Quer apoiar o Kazunji?</span><h2 class="tit">Fortaleça o bloco com um Pix</h2>' +
+    '<p>Qualquer valor ajuda o Kazunji a seguir tocando. Aponte a câmera do celular para o QR code ou copie o código abaixo e cole na área Pix do seu banco, em "Pix copia e cola".</p>' +
+    '<textarea class="pix" id="pixc" rows="3" readonly aria-label="Código Pix copia e cola">' + PIX + '</textarea>' +
+    '<button class="bt" data-a="pix">' + ic('copia') + 'Copiar código Pix</button><p class="msg" id="pixm" role="status" style="margin:10px 0 0;font-weight:600"></p></div>' +
+    '<div class="qr">' + qrSvg() + '<small>Pix do Bloco Kazunji</small></div></div></section>';
+}
+function copiarPix() {
+  const m = document.getElementById('pixm'), t = document.getElementById('pixc');
+  const ok = () => { if (m) m.textContent = 'Código copiado. Agora é só colar no app do banco.'; };
+  const plano = () => { try { t.focus(); t.select(); document.execCommand('copy'); ok(); } catch (e) { if (m) m.textContent = 'Selecione o código e copie.'; } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PIX).then(ok, plano); else plano();
 }
 
 /* ---------- AGENDA ---------- */
@@ -430,13 +489,13 @@ function toques() {
     '<span class="etq v">' + (dq.destaque ? 'Em destaque' : 'Chegou agora') + '</span><h2 class="tit">' + esc(dq.titulo) + '</h2>' +
     (dq.descricao ? '<p>' + esc(dq.descricao) + '</p>' : '') +
     '<p class="info">' + esc([dq.categoria, durTxt(dq.duracao), mbTxt(dq.tamanho)].filter(String).join(' · ')) + '</p>' +
-    '<div class="acoes"><button class="bt am" data-a="ver" data-id="' + esc(dq.id) + '">' + ic('play') + 'Assistir</button><a class="bt cl" href="' + baixar(dq) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(dq.id) + '">' + ic('down') + 'Baixar</a>' +
+    '<div class="acoes"><button class="bt am" data-a="ver" data-id="' + esc(dq.id) + '">' + ic('play') + 'Quero assistir</button><button class="bt cl" data-a="ouvir" data-id="' + esc(dq.id) + '">' + ic('fone') + 'Quero ouvir</button><a class="bt cl" href="' + baixar(dq) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(dq.id) + '">' + ic('down') + 'Baixar</a>' +
     '<button class="bt cl" data-a="lista" data-id="' + esc(dq.id) + '">' + ic(S.minha.indexOf(dq.id) >= 0 ? 'heartF' : 'heart') + (S.minha.indexOf(dq.id) >= 0 ? 'Na minha lista' : 'Minha lista') + '</button></div></div></div>';
 
   h += '<div class="wrap" style="padding-bottom:48px"><div class="ferr"><label class="busca">' + ic('busca') + '<input id="busca" type="search" placeholder="Buscar toque, ensaio, etiqueta" value="' + esc(S.busca) + '" aria-label="Buscar"></label>' +
     '<div class="modo"><button data-a="modo" data-v="fileiras" aria-pressed="' + (S.modo === 'fileiras') + '">' + ic('grade') + 'Fileiras</button><button data-a="modo" data-v="lista" aria-pressed="' + (S.modo === 'lista') + '">' + ic('lista') + 'Lista</button></div></div>' +
     '<div class="chips">' + ['Tudo', 'Minha lista'].concat(ci, etiquetas()).map(c => '<button data-a="filtro" data-v="' + esc(c) + '" aria-pressed="' + (S.filtro === c) + '">' + esc(c) + '</button>').join('') + '</div>' +
-    '<div id="resultado">' + resultado() + '</div></div></section>';
+    '<div id="resultado">' + resultado() + '</div>' + playlist() + '</div></section>';
   return h;
 }
 function resultado() {
@@ -445,7 +504,7 @@ function resultado() {
   if (S.modo === 'lista') {
     return '<table class="lista"><thead><tr><th class="n">#</th><th>Título</th><th class="d">Duração</th><th class="x"><span style="position:absolute;left:-9999px">Ações</span></th></tr></thead><tbody>' +
       f.map((v, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="t"><b>' + esc(v.titulo) + (S.vistos.indexOf(v.id) >= 0 ? ' <span style="color:var(--verde)">✓</span>' : '') + '</b><span>' + esc(v.categoria + (v.etiquetas.length ? ' · ' + v.etiquetas.join(', ') : '')) + '</span></td><td class="d">' + (durTxt(v.duracao) || mbTxt(v.tamanho)) + '</td>' +
-        '<td class="x"><button class="ib tk" data-a="ver" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Assistir ' + esc(v.titulo) + '">' + ic('play') + '</button><button class="ib' + (S.minha.indexOf(v.id) >= 0 ? ' on' : '') + '" data-a="lista" data-id="' + esc(v.id) + '" aria-label="Minha lista">' + ic(S.minha.indexOf(v.id) >= 0 ? 'heartF' : 'heart') + '</button><a class="ib" href="' + baixar(v) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(v.id) + '" aria-label="Baixar ' + esc(v.titulo) + '">' + ic('down') + '</a></td></tr>').join('') +
+        '<td class="x"><button class="pl" data-a="ouvir" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Ouvir ' + esc(v.titulo) + '">' + ic('fone') + '<span>Quero ouvir</span></button><button class="pl am" data-a="ver" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Assistir ' + esc(v.titulo) + '">' + ic('play') + '<span>Quero assistir</span></button><button class="ib' + (S.minha.indexOf(v.id) >= 0 ? ' on' : '') + '" data-a="lista" data-id="' + esc(v.id) + '" aria-label="Minha lista">' + ic(S.minha.indexOf(v.id) >= 0 ? 'heartF' : 'heart') + '</button><a class="ib" href="' + baixar(v) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(v.id) + '" aria-label="Baixar ' + esc(v.titulo) + '">' + ic('down') + '</a></td></tr>').join('') +
       '</tbody></table>';
   }
   const grupos = [];
@@ -455,7 +514,7 @@ function resultado() {
     cats().forEach(c => { const g = f.filter(v => v.categoria === c); if (g.length) grupos.push([c, g]); });
   } else grupos.push([S.busca ? 'Resultado da busca' : S.filtro, f]);
   return grupos.map((g, gi) => '<div class="fileira"><div class="ft"><h3 class="tit">' + esc(g[0]) + '<small>' + g[1].length + (g[1].length === 1 ? ' vídeo' : ' vídeos') + '</small></h3>' +
-    '<div class="setas"><button data-a="rolar" data-v="-1" data-t="t' + gi + '" aria-label="Voltar">' + ic('esq') + '</button><button data-a="rolar" data-v="1" data-t="t' + gi + '" aria-label="Avançar">' + ic('dir') + '</button></div></div>' +
+    '<div class="setas"><button class="pl" style="width:auto;border-radius:99px" data-a="ouvirFila" data-id="' + esc(g[1][0].id) + '" data-grupo="' + esc(g[0]) + '">' + ic('fone') + '<span>Ouvir tudo</span></button><button data-a="rolar" data-v="-1" data-t="t' + gi + '" aria-label="Voltar">' + ic('esq') + '</button><button data-a="rolar" data-v="1" data-t="t' + gi + '" aria-label="Avançar">' + ic('dir') + '</button></div></div>' +
     '<div class="trilho" id="t' + gi + '">' + g[1].map(v => cartao(v, g[0])).join('') + '</div></div>').join('');
 }
 function cartao(v, grupo) {
@@ -466,6 +525,15 @@ function cartao(v, grupo) {
     (durTxt(v.duracao) ? '<span class="dur">' + durTxt(v.duracao) + '</span>' : '') +
     (S.vistos.indexOf(v.id) >= 0 ? '<span class="visto">' + ic('ok', 'ic') + 'visto</span>' : '') +
     '<span class="play">' + ic('play') + '</span></div><h4>' + esc(v.titulo) + '</h4><p>' + esc([v.categoria, v.etiquetas[0]].filter(Boolean).join(' · ')) + '</p></button>';
+}
+
+/* ---------- playlist do Spotify ---------- */
+const SPOTIFY_ID = '4CMTrvEEf8rEpRNBOA0REM';
+function playlist() {
+  return '<div class="spot"><div><span class="etq a">Na ponta da língua</span><h3 class="tit">Playlist Kazunji 2026</h3>' +
+    '<p>As músicas do bloco para ouvir em casa, no caminho e decorar as letras antes da avenida.</p>' +
+    '<a class="bt am" href="https://open.spotify.com/playlist/' + SPOTIFY_ID + '" target="_blank" rel="noopener">' + ic('fone') + 'Abrir no Spotify</a></div>' +
+    '<iframe title="Playlist Kazunji 2026 no Spotify" src="https://open.spotify.com/embed/playlist/' + SPOTIFY_ID + '?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>';
 }
 
 /* ---------- player ---------- */
@@ -479,6 +547,7 @@ function abrir(id, origem, silencioso) {
     if (S.fila.indexOf(id) < 0) S.fila = [id];
   }
   S.atual = S.fila.indexOf(id);
+  if (!audio.paused) audio.pause();
   if (S.vistos.indexOf(id) < 0) { S.vistos.push(id); LS.set('kzj_vistos', S.vistos); }
   if (!v.demo && !silencioso) api('registrarUso', 'assistiu', v.titulo);
   const naLista = S.minha.indexOf(id) >= 0;
@@ -487,6 +556,7 @@ function abrir(id, origem, silencioso) {
     '<div class="pinfo"><div><span class="etq a">' + esc(v.categoria) + '</span><h2 class="tit">' + esc(v.titulo) + '</h2>' + (v.descricao ? '<p>' + esc(v.descricao) + '</p>' : '') +
     '<p style="font-size:14px;color:#9c9387">' + esc([durTxt(v.duracao), mbTxt(v.tamanho), v.etiquetas.join(', ')].filter(String).join(' · ')) + '</p>' +
     '<div class="acoes"><a class="bt am" href="' + baixar(v) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(v.id) + '">' + ic('down') + 'Baixar</a>' +
+    '<button class="bt cl" data-a="ouvir" data-id="' + esc(v.id) + '">' + ic('fone') + 'Só ouvir</button>' +
     '<button class="bt cl" data-a="lista" data-id="' + esc(v.id) + '">' + ic(naLista ? 'heartF' : 'heart') + (naLista ? 'Na minha lista' : 'Minha lista') + '</button>' +
     '<button class="bt cl" data-a="passo" data-v="-1"' + (S.atual <= 0 ? ' disabled style="opacity:.4"' : '') + '>' + ic('esq') + 'Anterior</button>' +
     '<button class="bt cl" data-a="passo" data-v="1"' + (S.atual >= S.fila.length - 1 ? ' disabled style="opacity:.4"' : '') + '>Próximo' + ic('dir') + '</button></div></div>' +
@@ -496,6 +566,71 @@ function abrir(id, origem, silencioso) {
   modal.querySelector('[data-a=fechar]').focus();
 }
 function fechar() { modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; if (S.aba === 'toques') { const r = document.getElementById('resultado'); if (r) r.innerHTML = resultado(); } }
+
+/* ---------- modo ouvir (áudio do vídeo, com fila) ---------- */
+const audio = new Audio();
+audio.preload = 'none';
+const O = { fila: [], i: -1 };
+const ouvinte = document.getElementById('ouvinte');
+function filaPara(id, origem) {
+  const v = S.d.videos.find(x => x.id === id);
+  let f = origem === 'Minha lista' ? S.d.videos.filter(x => S.minha.indexOf(x.id) >= 0)
+    : origem === 'filtro' || (origem && cats().indexOf(origem) < 0) ? filtrados()
+    : S.d.videos.filter(x => x.categoria === v.categoria);
+  f = f.map(x => x.id);
+  return f.indexOf(id) < 0 ? [id] : f;
+}
+const audioUrl = v => 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v.id) + '&export=download';
+function ouvir(id, origem) {
+  if (!modal.hidden) fechar();
+  O.fila = filaPara(id, origem);
+  O.i = O.fila.indexOf(id);
+  tocarAtual();
+}
+function tocarAtual() {
+  const v = S.d.videos.find(x => x.id === O.fila[O.i]);
+  if (!v) return;
+  O.erro = '';
+  audio.src = audioUrl(v);
+  audio.play().catch(() => {});
+  if (S.vistos.indexOf(v.id) < 0) { S.vistos.push(v.id); LS.set('kzj_vistos', S.vistos); }
+  api('registrarUso', 'ouviu', v.titulo);
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: v.titulo, artist: 'Bloco Kazunji · ' + v.categoria, artwork: LOGO_URL ? [{ src: LOGO_URL, sizes: '200x200', type: 'image/jpeg' }] : [] });
+      navigator.mediaSession.setActionHandler('nexttrack', () => passoOuvir(1));
+      navigator.mediaSession.setActionHandler('previoustrack', () => passoOuvir(-1));
+    }
+  } catch (e) {}
+  barra();
+}
+function passoOuvir(n) { const k = O.i + n; if (k >= 0 && k < O.fila.length) { O.i = k; tocarAtual(); } }
+function barra() {
+  const v = S.d && S.d.videos.find(x => x.id === O.fila[O.i]);
+  if (!v) { ouvinte.hidden = true; document.body.classList.remove('tocando'); return; }
+  ouvinte.hidden = false;
+  document.body.classList.add('tocando');
+  ouvinte.innerHTML = '<div class="wrap">' + (LOGO_URL ? '<img src="' + LOGO_URL + '" alt="">' : '<span></span>') +
+    '<div class="oi"><b>' + esc(v.titulo) + '</b><span>' + esc(v.categoria) + ' · ' + (O.i + 1) + ' de ' + O.fila.length + '</span></div>' +
+    '<div class="oc"><button class="ib" data-a="oPasso" data-v="-1" aria-label="Anterior"' + (O.i <= 0 ? ' disabled style="opacity:.35"' : '') + '>' + ic('esq') + '</button>' +
+    '<button class="ib grande" data-a="oPlay" id="oPlay" aria-label="' + (audio.paused ? 'Tocar' : 'Pausar') + '">' + ic(audio.paused ? 'play' : 'pausa') + '</button>' +
+    '<button class="ib" data-a="oPasso" data-v="1" aria-label="Próximo"' + (O.i >= O.fila.length - 1 ? ' disabled style="opacity:.35"' : '') + '>' + ic('dir') + '</button>' +
+    '<button class="ib" data-a="oVer" aria-label="Assistir este vídeo">' + ic('play') + '</button>' +
+    '<button class="ib" data-a="oFechar" aria-label="Fechar">' + ic('x') + '</button></div>' +
+    '<div class="barra"><span id="oT">' + (durTxt(audio.currentTime * 1000) || '0:00') + '</span><input type="range" id="oR" min="0" max="1000" value="0" aria-label="Posição no áudio"><span id="oD">' + (durTxt(v.duracao) || '') + '</span></div>' +
+    (O.erro ? '<p class="aviso">' + esc(O.erro) + '</p>' : '') + '</div>';
+}
+function iconePlay() { const b = document.getElementById('oPlay'); if (b) { b.innerHTML = ic(audio.paused ? 'play' : 'pausa'); b.setAttribute('aria-label', audio.paused ? 'Tocar' : 'Pausar'); } }
+audio.addEventListener('play', iconePlay);
+audio.addEventListener('pause', iconePlay);
+audio.addEventListener('timeupdate', () => {
+  const r = document.getElementById('oR'), t = document.getElementById('oT'), d = document.getElementById('oD');
+  if (r && audio.duration && !r.dataset.arrastando) r.value = Math.round(audio.currentTime / audio.duration * 1000);
+  if (t) t.textContent = durTxt(audio.currentTime * 1000) || '0:00';
+  if (d && audio.duration) d.textContent = durTxt(audio.duration * 1000);
+});
+audio.addEventListener('ended', () => { if (O.i < O.fila.length - 1) passoOuvir(1); else iconePlay(); });
+audio.addEventListener('error', () => { if (!audio.src) return; O.erro = 'Este vídeo não tocou só no áudio. Toque no botão de assistir ao lado.'; barra(); });
 
 /* ---------- cliques ---------- */
 document.addEventListener('click', ev => {
@@ -508,6 +643,12 @@ document.addEventListener('click', ev => {
   else if (a === 'modo') { S.modo = v; LS.set('kzj_modo', v); render(); }
   else if (a === 'filtro') { S.filtro = v; render(); }
   else if (a === 'ver') abrir(id, el.dataset.grupo || el.dataset.fila || '');
+  else if (a === 'ouvir' || a === 'ouvirFila') ouvir(id, el.dataset.grupo || el.dataset.fila || '');
+  else if (a === 'oPlay') { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); }
+  else if (a === 'oPasso') passoOuvir(Number(v));
+  else if (a === 'oVer') { const cur = O.fila[O.i]; audio.pause(); abrir(cur, ''); }
+  else if (a === 'oFechar') { audio.pause(); audio.removeAttribute('src'); O.fila = []; O.i = -1; barra(); }
+  else if (a === 'pix') copiarPix();
   else if (a === 'passo') { const n = S.atual + Number(v); if (n >= 0 && n < S.fila.length) abrir(S.fila[n]); }
   else if (a === 'fechar') fechar();
   else if (a === 'rolar') { const t = document.getElementById(el.dataset.t); if (t) t.scrollBy({ left: Number(v) * t.clientWidth * .85, behavior: 'smooth' }); }
@@ -534,6 +675,7 @@ document.addEventListener('keydown', ev => {
 });
 let tBusca;
 document.addEventListener('input', ev => {
+  if (ev.target.id === 'oR') { if (audio.duration) audio.currentTime = ev.target.value / 1000 * audio.duration; return; }
   if (ev.target.id !== 'busca') return;
   S.busca = ev.target.value;
   clearTimeout(tBusca);
