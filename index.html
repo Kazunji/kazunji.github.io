@@ -218,6 +218,10 @@ details.passou .ev{opacity:.55}
 .ouvinte input[type=range]{flex:1;accent-color:var(--ama);height:24px}
 .ouvinte .aviso{grid-column:1/-1;font-size:13px;color:var(--ama);margin:0}
 body.tocando{padding-bottom:120px}
+body.tocandovideo{padding-bottom:190px}
+.ouvinte .mini{grid-column:1/-1;display:flex;gap:14px;align-items:center}
+.ouvinte .mini iframe{width:min(220px,46vw);aspect-ratio:16/9;border:0;background:#000;flex:none}
+.ouvinte .mini p{font-size:13px;color:#bdb4a6;margin:0}
 .apoio{background:var(--ama);color:var(--preto)}
 .apoio .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:center}
 .apoio h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 10px}
@@ -580,7 +584,17 @@ function filaPara(id, origem) {
   f = f.map(x => x.id);
   return f.indexOf(id) < 0 ? [id] : f;
 }
-const audioUrl = v => 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v.id) + '&export=download';
+const CACHE_AUDIO = {};
+const LEVE = 12 * 1048576; // até 12 MB toca só o áudio; maiores abrem o mini player do Drive
+function carregarAudio(v) {
+  if (CACHE_AUDIO[v.id]) return Promise.resolve(CACHE_AUDIO[v.id]);
+  return fetch(API_URL + '?api=audio&id=' + encodeURIComponent(v.id)).then(r => r.text()).then(b64 => {
+    if (!b64 || b64.length < 100) throw new Error('vazio');
+    const bin = atob(b64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return (CACHE_AUDIO[v.id] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })));
+  });
+}
 function ouvir(id, origem) {
   if (!modal.hidden) fechar();
   O.fila = filaPara(id, origem);
@@ -591,8 +605,14 @@ function tocarAtual() {
   const v = S.d.videos.find(x => x.id === O.fila[O.i]);
   if (!v) return;
   O.erro = '';
-  audio.src = audioUrl(v);
-  audio.play().catch(() => {});
+  audio.pause();
+  const pedido = O.pedido = (O.pedido || 0) + 1;
+  if (v.tamanho > LEVE) { O.modo = 'drive'; O.carregando = false; }
+  else {
+    O.modo = 'audio'; O.carregando = true;
+    carregarAudio(v).then(url => { if (pedido !== O.pedido) return; O.carregando = false; audio.src = url; audio.play().catch(() => {}); barra(); })
+      .catch(() => { if (pedido !== O.pedido) return; O.carregando = false; O.modo = 'drive'; barra(); });
+  }
   if (S.vistos.indexOf(v.id) < 0) { S.vistos.push(v.id); LS.set('kzj_vistos', S.vistos); }
   api('registrarUso', 'ouviu', v.titulo);
   try {
@@ -607,17 +627,21 @@ function tocarAtual() {
 function passoOuvir(n) { const k = O.i + n; if (k >= 0 && k < O.fila.length) { O.i = k; tocarAtual(); } }
 function barra() {
   const v = S.d && S.d.videos.find(x => x.id === O.fila[O.i]);
-  if (!v) { ouvinte.hidden = true; document.body.classList.remove('tocando'); return; }
+  if (!v) { ouvinte.hidden = true; document.body.classList.remove('tocando', 'tocandovideo'); return; }
   ouvinte.hidden = false;
   document.body.classList.add('tocando');
+  document.body.classList.toggle('tocandovideo', O.modo === 'drive');
   ouvinte.innerHTML = '<div class="wrap">' + (LOGO_URL ? '<img src="' + LOGO_URL + '" alt="">' : '<span></span>') +
     '<div class="oi"><b>' + esc(v.titulo) + '</b><span>' + esc(v.categoria) + ' · ' + (O.i + 1) + ' de ' + O.fila.length + '</span></div>' +
     '<div class="oc"><button class="ib" data-a="oPasso" data-v="-1" aria-label="Anterior"' + (O.i <= 0 ? ' disabled style="opacity:.35"' : '') + '>' + ic('esq') + '</button>' +
-    '<button class="ib grande" data-a="oPlay" id="oPlay" aria-label="' + (audio.paused ? 'Tocar' : 'Pausar') + '">' + ic(audio.paused ? 'play' : 'pausa') + '</button>' +
+    (O.modo === 'audio' ? '<button class="ib grande" data-a="oPlay" id="oPlay" aria-label="' + (audio.paused ? 'Tocar' : 'Pausar') + '">' + ic(audio.paused ? 'play' : 'pausa') + '</button>' : '') +
     '<button class="ib" data-a="oPasso" data-v="1" aria-label="Próximo"' + (O.i >= O.fila.length - 1 ? ' disabled style="opacity:.35"' : '') + '>' + ic('dir') + '</button>' +
     '<button class="ib" data-a="oVer" aria-label="Assistir este vídeo">' + ic('play') + '</button>' +
     '<button class="ib" data-a="oFechar" aria-label="Fechar">' + ic('x') + '</button></div>' +
-    '<div class="barra"><span id="oT">' + (durTxt(audio.currentTime * 1000) || '0:00') + '</span><input type="range" id="oR" min="0" max="1000" value="0" aria-label="Posição no áudio"><span id="oD">' + (durTxt(v.duracao) || '') + '</span></div>' +
+    (O.modo === 'drive'
+      ? '<div class="mini"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(v.id) + '/preview" allow="autoplay" title="' + esc(v.titulo) + '"></iframe><p>Toque no play do vídeo pequeno. Ele continua tocando enquanto você navega pelo site.</p></div>'
+      : O.carregando ? '<div class="barra"><span>Carregando o áudio...</span></div>'
+      : '<div class="barra"><span id="oT">' + (durTxt(audio.currentTime * 1000) || '0:00') + '</span><input type="range" id="oR" min="0" max="1000" value="0" aria-label="Posição no áudio"><span id="oD">' + (durTxt(v.duracao) || '') + '</span></div>') +
     (O.erro ? '<p class="aviso">' + esc(O.erro) + '</p>' : '') + '</div>';
 }
 function iconePlay() { const b = document.getElementById('oPlay'); if (b) { b.innerHTML = ic(audio.paused ? 'play' : 'pausa'); b.setAttribute('aria-label', audio.paused ? 'Tocar' : 'Pausar'); } }
@@ -630,7 +654,7 @@ audio.addEventListener('timeupdate', () => {
   if (d && audio.duration) d.textContent = durTxt(audio.duration * 1000);
 });
 audio.addEventListener('ended', () => { if (O.i < O.fila.length - 1) passoOuvir(1); else iconePlay(); });
-audio.addEventListener('error', () => { if (!audio.src) return; O.erro = 'Este vídeo não tocou só no áudio. Toque no botão de assistir ao lado.'; barra(); });
+audio.addEventListener('error', () => { if (!audio.getAttribute('src') || O.modo !== 'audio') return; O.modo = 'drive'; barra(); });
 
 /* ---------- cliques ---------- */
 document.addEventListener('click', ev => {
@@ -647,7 +671,7 @@ document.addEventListener('click', ev => {
   else if (a === 'oPlay') { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); }
   else if (a === 'oPasso') passoOuvir(Number(v));
   else if (a === 'oVer') { const cur = O.fila[O.i]; audio.pause(); abrir(cur, ''); }
-  else if (a === 'oFechar') { audio.pause(); audio.removeAttribute('src'); O.fila = []; O.i = -1; barra(); }
+  else if (a === 'oFechar') { audio.pause(); audio.removeAttribute('src'); O.fila = []; O.i = -1; O.pedido = (O.pedido || 0) + 1; barra(); }
   else if (a === 'pix') copiarPix();
   else if (a === 'passo') { const n = S.atual + Number(v); if (n >= 0 && n < S.fila.length) abrir(S.fila[n]); }
   else if (a === 'fechar') fechar();
