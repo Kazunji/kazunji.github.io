@@ -213,7 +213,8 @@ details.passou .ev{opacity:.55}
 .pl{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid #3a352f;background:transparent;color:var(--branco);font-weight:800;font-size:14px;white-space:nowrap}
 .pl.am{background:var(--ama);border-color:var(--ama);color:var(--preto)}
 .pl .ic{width:17px;height:17px}
-.lista .x{display:flex;gap:6px;align-items:center;justify-content:flex-end;width:auto}
+.lista .x{white-space:nowrap;text-align:right;width:1%}
+.lista .x>*{vertical-align:middle;margin-left:6px}
 @media(max-width:600px){.pl span{display:none}.pl{padding:6px 10px}}
 .ouvinte{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#1d1a17;color:var(--branco);border-top:3px solid var(--ama);box-shadow:0 -8px 24px rgba(0,0,0,.35)}
 .ouvinte[hidden]{display:none}
