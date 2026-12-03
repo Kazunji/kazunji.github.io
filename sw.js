@@ -1,6 +1,6 @@
 /* Kazunji · guarda o site no celular para abrir rápido e funcionar sem internet.
    Os toques salvos ficam no cache "kzj-audio", que a própria página cuida. */
-const VERSAO = 'kzj-v1';
+const VERSAO = 'kzj-v2';
 const BASE = ['/', '/index.html', '/manifest.webmanifest', '/og.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
