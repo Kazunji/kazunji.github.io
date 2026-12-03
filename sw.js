@@ -1,6 +1,6 @@
 /* Kazunji · guarda o site no celular para abrir rápido e funcionar sem internet.
    Os toques salvos ficam no cache "kzj-audio", que a própria página cuida. */
-const VERSAO = 'kzj-v2';
+const VERSAO = 'kzj-v3';
 const BASE = ['/', '/index.html', '/manifest.webmanifest', '/og.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -26,6 +26,15 @@ self.addEventListener('fetch', e => {
       caches.open(VERSAO).then(c => c.put(req.url, copia));
       return res;
     }).catch(() => caches.match(req.url)));
+    return;
+  }
+
+  // a página em si: busca a mais nova; sem internet, abre a guardada
+  if (req.mode === 'navigate' && url.origin === self.location.origin) {
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const copia = res.clone(); caches.open(VERSAO).then(c => c.put('/', copia)); }
+      return res;
+    }).catch(() => caches.match(req).then(r => r || caches.match('/'))));
     return;
   }
 
