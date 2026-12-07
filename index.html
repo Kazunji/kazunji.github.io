@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Agenda dos ensaios, toques para aprender e a playlist do Bloco Kazunji, tudo num lugar só.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -36,12 +36,13 @@
 :root{color-scheme:light;--preto:#141210;--verm:#D42A1F;--ama:#FFC21A;--papel:#F4EEE2;--branco:#fff;--azul:#1540D8;--verde:#1E7B3C;--cinza:#6b645a;--tit:'Anton',Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--papel);color:var(--preto);font:16px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .tit{font-family:var(--tit);font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.005em;margin:0;text-wrap:balance}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-right)) 0 max(4vw,16px,env(safe-area-inset-left))}
 .band{padding:clamp(28px,4vw,56px) 0}
 .etq{display:inline-block;background:var(--branco);color:var(--preto);font-family:var(--tit);text-transform:uppercase;font-size:15px;padding:4px 12px 3px;clip-path:polygon(1% 10%,99% 0,100% 86%,0 100%);transform:rotate(-1.5deg)}
 .etq.p{background:var(--preto);color:var(--branco)}
@@ -55,14 +56,14 @@ button{font:inherit;cursor:pointer}
 .ic{width:18px;height:18px;flex:none;vertical-align:-3px}
 .lk{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 
-.carregando{min-height:100vh;display:grid;place-items:center;background:var(--preto);color:var(--ama);text-align:center}
+.carregando{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--preto);color:var(--ama);text-align:center}
 .pulso{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
 .pulso i{width:16px;height:16px;border-radius:50%;background:var(--ama);animation:bat 1s infinite}
 .pulso i:nth-child(2){background:var(--verm);animation-delay:.15s}.pulso i:nth-child(3){background:var(--branco);animation-delay:.3s}
 @keyframes bat{0%,100%{transform:scale(.6)}40%{transform:scale(1.15)}}
 
 /* topo */
-.topo{position:sticky;top:0;z-index:20;background:var(--preto);color:var(--branco)}
+.topo{position:sticky;top:0;z-index:20;background:var(--preto);color:var(--branco);padding-top:env(safe-area-inset-top)}
 .topo .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:baseline;gap:10px;margin-right:auto;text-decoration:none}
 .logo img{width:46px;height:46px;align-self:center;border-radius:50%;background:#fff;padding:2px;object-fit:cover;box-shadow:0 0 0 2px var(--verm)}
@@ -265,6 +266,16 @@ body.tocandovideo{padding-bottom:190px}
 .spot iframe{width:100%;height:352px;border:0;border-radius:12px;background:#221f1b}
 @media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}}
 .amostra{font-size:13px;background:var(--azul);color:var(--branco);text-align:center;padding:6px 12px}
+/* iPhone: barra inferior, entalhe e zoom ao tocar em campos */
+.ouvinte{bottom:calc(8px + env(safe-area-inset-bottom))}
+body.tocando{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.tocandovideo{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+.folha{padding-bottom:env(safe-area-inset-bottom)}
+.folha .topo2{padding-top:calc(14px + env(safe-area-inset-top))}
+.trilho{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media(max-width:600px){.pix{font-size:16px}}
+@media(max-width:380px){.lista .x .ib{display:none}.lista td{padding:10px 4px}}
+.tentar{margin-left:6px}
 /* carregando sem travar a página */
 .espera{display:flex;align-items:center;gap:14px;color:#6a6257;font-weight:600}
 .espera .pulso{margin:0}
@@ -426,7 +437,14 @@ function api(fn) {
     if (DEMO) return setTimeout(() => { try { ok(PREVIA[fn].apply(null, args)); } catch (e) { erro(e); } }, 300);
     if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(erro)[fn].apply(null, args);
     const q = fn === 'dados' ? 'api=dados' : 'api=uso&acao=' + encodeURIComponent(args[0]) + '&titulo=' + encodeURIComponent(args[1] || '');
-    fetch(API_URL + '?' + q).then(r => r.json()).then(ok).catch(erro);
+    const buscar = (tentativa) => {
+      const ctl = window.AbortController ? new AbortController() : null;
+      const t = ctl ? setTimeout(() => ctl.abort(), fn === 'dados' ? 45000 : 15000) : 0;
+      fetch(API_URL + '?' + q, ctl ? { signal: ctl.signal } : {}).then(r => r.json())
+        .then(x => { clearTimeout(t); ok(x); })
+        .catch(e => { clearTimeout(t); if (fn === 'dados' && tentativa < 2) setTimeout(() => buscar(tentativa + 1), 1500); else erro(e); });
+    };
+    buscar(1);
   });
 }
 
@@ -590,7 +608,7 @@ const LOGO_CAPA = 'data:image/webp;base64,UklGRrJAAABXRUJQVlA4IKZAAACQzgCdASosAS
 
 /* ---------- AGENDA ---------- */
 function agenda() {
-  if (S.d.carregando) return capa() + esperaHtml(S.d.erro ? 'Não deu para carregar a agenda agora. Atualize a página em instantes.' : 'Buscando os próximos encontros...');
+  if (S.d.carregando) return capa() + esperaHtml(S.d.erro ? 'Não deu para carregar a agenda agora. <button class="bt am tentar" data-a="recarregar">Tentar de novo</button>' : 'Buscando os próximos encontros...');
   const agora = Date.now();
   const ev = S.d.eventos;
   const fut = ev.filter(e => new Date(e.fimISO).getTime() >= agora);
@@ -691,7 +709,7 @@ function filtrados() {
   });
 }
 function toques() {
-  if (S.d.carregando) return esperaHtml(S.d.erro ? 'Não deu para carregar os toques agora. Atualize a página em instantes.' : 'Afinando os tambores...', true);
+  if (S.d.carregando) return esperaHtml(S.d.erro ? 'Não deu para carregar os toques agora. <button class="bt am tentar" data-a="recarregar">Tentar de novo</button>' : 'Afinando os tambores...', true);
   const vs = S.d.videos;
   if (!vs.length) return '<section class="cinema band"><div class="wrap"><h2 class="tit" style="font-size:44px">Toques</h2><div class="vazio">Ainda não tem vídeo aqui. Quando a coordenação colocar os toques na pasta do bloco, eles aparecem nesta tela.</div></div></section>';
   const vids = vs.filter(v => !ehAudio(v));
@@ -889,7 +907,17 @@ function marcarSalvos() {
     if (S.salvos.length && S.aba === 'toques' && modal.hidden) render();
   }).catch(() => {});
 }
+// No iPhone o som só pode começar dentro de um toque. Este "destrava" o player no primeiro toque,
+// e depois ele pode tocar sozinho quando o áudio termina de carregar e ao passar para a próxima.
+const SILENCIO = 'data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAACAE00QSBpc29taXNvMgAAAwttb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAAPoAAAAZAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACNXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAEAAAAAAAAAZAAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAAGQAAAQAAAEAAAAAAa1tZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAFYiAAAMnVXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAFYbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAEcc3RibAAAAGpzdHNkAAAAAAAAAAEAAABabXA0YQAAAAAAAAABAAAAAAAAAAAAAQAQAAAAAFYiAAAAAAA2ZXNkcwAAAAADgICAJQABAASAgIAXQBUAAAAAAD6AAAAHCgWAgIAFE4hW5QAGgICAAQIAAAAgc3R0cwAAAAAAAAACAAAAAwAABAAAAAABAAAAnQAAABxzdHNjAAAAAAAAAAEAAAABAAAABAAAAAEAAAAkc3RzegAAAAAAAAAAAAAABAAAABUAAAAEAAAABAAAAAQAAAAUc3RjbwAAAAAAAAABAAADNwAAABpzZ3BkAQAAAHJvbGwAAAACAAAAAf//AAAAHHNiZ3AAAAAAcm9sbAAAAAEAAAAEAAAAAQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAApbWRhdN4CAExhdmM2MC4zMS4xMDIAAjBADgEYIAcBGCAHARggBw==';
+let destravado = false;
+function destravar() {
+  if (destravado) return;
+  destravado = true;
+  try { audio.src = SILENCIO; const p = audio.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
 function ouvir(id, origem) {
+  destravar();
   if (!modal.hidden) fechar();
   O.fila = filaPara(id, origem);
   O.i = O.fila.indexOf(id);
@@ -943,8 +971,8 @@ audio.addEventListener('timeupdate', () => {
   const p = document.getElementById('oP');
   if (p && audio.duration) p.style.width = (audio.currentTime / audio.duration * 100) + '%';
 });
-audio.addEventListener('ended', () => { if (O.i < O.fila.length - 1) passoOuvir(1); else iconePlay(); });
-audio.addEventListener('error', () => { if (!audio.getAttribute('src') || O.modo !== 'audio') return; O.modo = 'drive'; barra(); });
+audio.addEventListener('ended', () => { if (audio.src.indexOf('data:') === 0 || O.carregando) return; if (O.i < O.fila.length - 1) passoOuvir(1); else iconePlay(); });
+audio.addEventListener('error', () => { if (!audio.getAttribute('src') || audio.src.indexOf('data:') === 0 || O.modo !== 'audio' || O.carregando) return; O.modo = 'drive'; barra(); });
 
 /* ---------- cliques ---------- */
 document.addEventListener('click', ev => {
@@ -963,6 +991,7 @@ document.addEventListener('click', ev => {
   else if (a === 'oVer') { const cur = O.fila[O.i]; audio.pause(); abrir(cur, ''); }
   else if (a === 'oFechar') { audio.pause(); audio.removeAttribute('src'); O.fila = []; O.i = -1; O.pedido = (O.pedido || 0) + 1; barra(); }
   else if (a === 'pix') copiarPix();
+  else if (a === 'recarregar') { S.d.erro = false; render(); carregar(); }
   else if (a === 'letras') abrirLetras(v);
   else if (a === 'letrasFechar') fecharLetras();
   else if (a === 'letraAa') { const f = document.getElementById('folha'); f.classList.toggle('grande'); el.setAttribute('aria-pressed', f.classList.contains('grande')); LS.set('kzj_letra', f.classList.contains('grande')); }
