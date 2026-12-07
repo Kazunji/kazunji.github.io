@@ -265,6 +265,54 @@ body.tocandovideo{padding-bottom:190px}
 .spot iframe{width:100%;height:352px;border:0;border-radius:12px;background:#221f1b}
 @media(max-width:760px){.spot{grid-template-columns:minmax(0,1fr)}}
 .amostra{font-size:13px;background:var(--azul);color:var(--branco);text-align:center;padding:6px 12px}
+/* carregando sem travar a página */
+.espera{display:flex;align-items:center;gap:14px;color:#6a6257;font-weight:600}
+.espera .pulso{margin:0}
+.cinema .espera{color:#bdb4a6}
+/* cards só de áudio */
+.thumb.aud{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 3px,transparent 3px 9px);background-size:100% 46%;background-repeat:no-repeat;background-position:center 46%}
+.thumb.aud .play{opacity:1;background:rgba(20,18,16,.55)}
+.selo-aud{position:absolute;left:8px;top:8px;background:var(--preto);color:var(--ama);font-size:12px;font-weight:800;padding:2px 7px;display:flex;gap:4px;align-items:center}
+.selo-aud .ic{width:13px;height:13px}
+/* card de letras na fileira */
+.card.cl-l .thumb{background:var(--branco);color:var(--preto);flex-direction:column;align-items:flex-start;justify-content:space-between}
+.card.cl-l .thumb .rot{color:var(--verm);font-size:30px}
+.card.cl-l .thumb .lnh{position:relative;display:grid;gap:7px;width:62%}
+.card.cl-l .thumb .lnh i{display:block;height:5px;background:#e6ded1;border-radius:3px}
+.card.cl-l .thumb .lnh i:nth-child(2){width:80%}.card.cl-l .thumb .lnh i:nth-child(3){width:90%;background:var(--verm)}.card.cl-l .thumb .lnh i:nth-child(4){width:55%}
+.card.cl-l .thumb small{position:relative;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+/* painel de letras */
+.folha-fundo{position:fixed;inset:0;z-index:44;background:rgba(10,9,8,.6)}
+.folha-fundo[hidden]{display:none}
+.folha{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);background:var(--branco);color:var(--preto);overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.35);animation:entra .25s ease-out}
+@keyframes entra{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.folha .topo2{position:sticky;top:0;z-index:2;background:var(--branco);border-bottom:2px solid var(--preto);padding:14px 18px 12px;display:flex;align-items:center;gap:10px}
+.folha .topo2 h2{font-family:var(--tit);font-weight:400;text-transform:uppercase;color:var(--verm);font-size:clamp(30px,6vw,40px);line-height:.95;margin:4px 0 0;flex:1}
+.folha .topo2 .etq{font-size:13px}
+.folha .ib{color:var(--preto);border:2px solid var(--preto)}
+.folha .ib:hover{background:#f2ece3}
+.folha .aa{width:auto;padding:0 12px;font-weight:800;border-radius:99px}
+.folha .indice{display:flex;gap:6px;flex-wrap:wrap;padding:14px 18px 4px}
+.folha .indice button{border:2px solid var(--preto);background:transparent;color:var(--preto);border-radius:99px;padding:6px 12px;min-height:36px;font-weight:700;font-size:13px;text-align:left}
+.folha .indice button:hover{background:var(--preto);color:var(--branco)}
+.folha .intro{margin:12px 18px 0;padding:12px 14px;background:#f6f0e6;font-size:15px;border-left:4px solid var(--ama)}
+.cancao{padding:22px 18px 8px;scroll-margin-top:90px}
+.cancao+.cancao{border-top:1px dashed #d9cfbf}
+.cancao .num{font-family:var(--tit);color:var(--verm);font-size:18px}
+.cancao h3{font-family:var(--tit);font-weight:400;text-transform:uppercase;font-size:clamp(24px,4.6vw,30px);line-height:1;margin:2px 0 4px}
+.cancao .obs{margin:0 0 10px;font-size:14px;color:#6a6257;font-weight:600}
+.versos{font-size:19px;line-height:1.5}
+.folha.grande .versos{font-size:24px}
+.versos p{margin:0}
+.versos .nota{font-size:.78em;font-style:italic;color:#6a6257;margin:4px 0}
+.bloco{margin:10px 0;padding-left:14px;border-left:4px solid var(--preto)}
+.bloco.coro{border-left-color:var(--verm);background:linear-gradient(90deg,#fff1ee,transparent 70%)}
+.bloco .quem{display:inline-block;font-family:var(--tit);text-transform:uppercase;font-size:13px;letter-spacing:.06em;padding:2px 8px 1px;margin:0 0 4px;background:var(--preto);color:var(--branco)}
+.bloco.coro .quem{background:var(--verm)}
+.folha .fim{padding:24px 18px 40px;font-size:14px;color:#6a6257}
+body.tocando .folha .fim{padding-bottom:140px}
+@media(max-width:640px){.folha{width:100%;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.folha{animation:none}}
 /* capa: a mesma arte do link compartilhado */
 .capa{position:relative;overflow:hidden;isolation:isolate;background:var(--verm);color:var(--branco)}
 .capa .sol{position:absolute;z-index:-1;border-radius:50%;background:var(--ama);width:min(56vw,620px);aspect-ratio:1;right:max(-15vw,-170px);top:max(-17vw,-190px)}
@@ -318,6 +366,7 @@ body.tocandovideo{padding-bottom:190px}
 <div id="app"><div class="carregando"><div><div class="pulso"><i></i><i></i><i></i></div><p class="tit" style="font-size:26px">Afinando os tambores</p></div></div></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Vídeo"></div>
 <div class="ouvinte" id="ouvinte" hidden aria-label="Tocando agora"></div>
+<div class="folha-fundo" id="folhaFundo" hidden><div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaT"></div></div>
 <script>
 {
 /* ======= AJUSTES RÁPIDOS ======= */
@@ -346,6 +395,7 @@ const ICON = {
   rota:'<path d="M3 11 21 3l-8 18-2-8z"/>',
   fone:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
   pausa:'<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/>',
+  letra:'<path d="M5 5h14M5 10h14M5 15h9M5 20h6"/>',
   copia:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
 };
 const ic = (n, cls) => '<svg class="' + (cls || 'ic') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
@@ -410,15 +460,35 @@ const restoLugar = l => l.split(',').slice(1).join(',').trim();
 
 
 /* ---------- carregar ---------- */
-function carregar() {
-  app.innerHTML = '<div class="carregando"><div><div class="pulso"><i></i><i></i><i></i></div><p class="tit" style="font-size:26px">Afinando os tambores</p></div></div>';
-  api('dados').then(r => {
-    S.d = r;
-    S.d.eventos.sort((a, b) => a.inicioISO < b.inicioISO ? -1 : 1);
-    montar();
-    marcarSalvos();
-  }).catch(() => { app.innerHTML = '<div class="carregando"><div><p class="tit" style="font-size:26px">Não deu para abrir agora</p><p>Atualize a página em instantes.</p></div></div>'; });
+const CHAVE_DADOS = 'kzj_dados1';
+function prepararDados(r) {
+  r.eventos = (r.eventos || []).slice().sort((a, b) => a.inicioISO < b.inicioISO ? -1 : 1);
+  r.videos = r.videos || []; r.letras = r.letras || [];
+  r.instagram = r.instagram || 'https://www.instagram.com/kazunji/';
+  return r;
 }
+/* Abre na hora com o que ficou guardado da última visita e atualiza por trás. Na primeira visita, a página aparece já e a agenda chega em seguida. */
+function carregar() {
+  const guardado = DEMO ? null : LS.get(CHAVE_DADOS, null);
+  if (guardado && guardado.ok) { S.d = prepararDados(guardado); montar(); marcarSalvos(); }
+  else { S.d = prepararDados({ carregando: true }); montar(); }
+  api('dados').then(r => {
+    if (!r || !r.ok) throw new Error('sem dados');
+    const mudou = !guardado || JSON.stringify(guardado) !== JSON.stringify(r);
+    if (!DEMO) LS.set(CHAVE_DADOS, r);
+    if (!mudou) return;
+    S.d = prepararDados(r);
+    const digitando = document.activeElement && document.activeElement.id === 'busca';
+    if (digitando) { const x = document.getElementById('resultado'); if (x) x.innerHTML = resultado(); return; }
+    const y = window.scrollY; montar(); window.scrollTo(0, y);
+    marcarSalvos();
+    if (!document.getElementById('folhaFundo').hidden && FOLHA.cat) abrirLetras(FOLHA.cat, true);
+  }).catch(() => {
+    if (!S.d.carregando) return;
+    S.d.erro = true; render();
+  });
+}
+const esperaHtml = (txt, escuro) => '<section class="band' + (escuro ? ' cinema' : '') + '"><div class="wrap"><div class="espera"><div class="pulso"><i></i><i></i><i></i></div><p>' + txt + '</p></div></div></section>';
 
 function montar() {
   app.innerHTML = (DEMO ? '<div class="amostra">Prévia com dados de exemplo: o cronograma é o real, os vídeos são de mentira.</div>' : '') +
@@ -520,6 +590,7 @@ const LOGO_CAPA = 'data:image/webp;base64,UklGRrJAAABXRUJQVlA4IKZAAACQzgCdASosAS
 
 /* ---------- AGENDA ---------- */
 function agenda() {
+  if (S.d.carregando) return capa() + esperaHtml(S.d.erro ? 'Não deu para carregar a agenda agora. Atualize a página em instantes.' : 'Buscando os próximos encontros...');
   const agora = Date.now();
   const ev = S.d.eventos;
   const fut = ev.filter(e => new Date(e.fimISO).getTime() >= agora);
@@ -606,7 +677,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 /* ---------- TOQUES ---------- */
 const durTxt = ms => { if (!ms) return ''; const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const mbTxt = b => b ? (b / 1048576 >= 1000 ? (b / 1073741824).toFixed(1) + ' GB' : Math.round(b / 1048576) + ' MB') : '';
-const thumbUrl = v => v.demo ? '' : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v.id) + '&sz=w800';
+const thumbUrl = v => v.demo || ehAudio(v) ? '' : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v.id) + '&sz=w800';
 const baixar = v => 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.id);
 function cats() { const c = []; S.d.videos.forEach(v => { if (c.indexOf(v.categoria) < 0) c.push(v.categoria); }); return c; }
 function etiquetas() { const c = []; S.d.videos.forEach(v => v.etiquetas.forEach(t => { if (c.indexOf(t) < 0) c.push(t); })); return c; }
@@ -620,9 +691,11 @@ function filtrados() {
   });
 }
 function toques() {
+  if (S.d.carregando) return esperaHtml(S.d.erro ? 'Não deu para carregar os toques agora. Atualize a página em instantes.' : 'Afinando os tambores...', true);
   const vs = S.d.videos;
   if (!vs.length) return '<section class="cinema band"><div class="wrap"><h2 class="tit" style="font-size:44px">Toques</h2><div class="vazio">Ainda não tem vídeo aqui. Quando a coordenação colocar os toques na pasta do bloco, eles aparecem nesta tela.</div></div></section>';
-  const dq = vs.find(v => v.destaque) || vs.slice().sort((a, b) => b.criado - a.criado)[0];
+  const vids = vs.filter(v => !ehAudio(v));
+  const dq = vs.find(v => v.destaque) || (vids.length ? vids : vs).slice().sort((a, b) => b.criado - a.criado)[0];
   const ci = cats();
   let h = '<section class="cinema"><div class="heroi"><div class="fundo" style="' + (thumbUrl(dq) ? 'background-image:url(\'' + thumbUrl(dq) + '\')' : 'background:radial-gradient(circle at 78% 40%,var(--verm) 0 22%,var(--ama) 22% 34%,transparent 34%)') + '"></div><div class="wrap">' +
     '<span class="etq v">' + (dq.destaque ? 'Em destaque' : 'Chegou agora') + '</span><h2 class="tit">' + esc(dq.titulo) + '</h2>' +
@@ -643,7 +716,7 @@ function resultado() {
   if (S.modo === 'lista') {
     return '<table class="lista"><thead><tr><th class="n">#</th><th>Título</th><th class="d">Duração</th><th class="x"><span style="position:absolute;left:-9999px">Ações</span></th></tr></thead><tbody>' +
       f.map((v, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="t"><b>' + esc(v.titulo) + (S.vistos.indexOf(v.id) >= 0 ? ' <span style="color:var(--verde)">✓</span>' : '') + '</b><span>' + esc(v.categoria + (v.etiquetas.length ? ' · ' + v.etiquetas.join(', ') : '')) + '</span></td><td class="d">' + (durTxt(v.duracao) || mbTxt(v.tamanho)) + '</td>' +
-        '<td class="x"><button class="pl" data-a="ouvir" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Ouvir ' + esc(v.titulo) + '">' + ic('fone') + '<span>Quero ouvir</span></button><button class="pl am" data-a="ver" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Assistir ' + esc(v.titulo) + '">' + ic('play') + '<span>Quero assistir</span></button><button class="ib' + (S.minha.indexOf(v.id) >= 0 ? ' on' : '') + '" data-a="lista" data-id="' + esc(v.id) + '" aria-label="Minha lista">' + ic(S.minha.indexOf(v.id) >= 0 ? 'heartF' : 'heart') + '</button><a class="ib" href="' + baixar(v) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(v.id) + '" aria-label="Baixar ' + esc(v.titulo) + '">' + ic('down') + '</a></td></tr>').join('') +
+        '<td class="x"><button class="pl" data-a="ouvir" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Ouvir ' + esc(v.titulo) + '">' + ic('fone') + '<span>Quero ouvir</span></button>' + (ehAudio(v) ? '' : '<button class="pl am" data-a="ver" data-id="' + esc(v.id) + '" data-fila="filtro" aria-label="Assistir ' + esc(v.titulo) + '">' + ic('play') + '<span>Quero assistir</span></button>') + '<button class="ib' + (S.minha.indexOf(v.id) >= 0 ? ' on' : '') + '" data-a="lista" data-id="' + esc(v.id) + '" aria-label="Minha lista">' + ic(S.minha.indexOf(v.id) >= 0 ? 'heartF' : 'heart') + '</button><a class="ib" href="' + baixar(v) + '" target="_blank" rel="noopener" data-a="baixou" data-id="' + esc(v.id) + '" aria-label="Baixar ' + esc(v.titulo) + '">' + ic('down') + '</a></td></tr>').join('') +
       '</tbody></table>';
   }
   const grupos = [];
@@ -652,25 +725,75 @@ function resultado() {
     if (ml.length) grupos.push(['Minha lista', ml]);
     cats().forEach(c => { const g = f.filter(v => v.categoria === c); if (g.length) grupos.push([c, g]); });
   } else grupos.push([S.busca ? 'Resultado da busca' : S.filtro, f]);
-  return grupos.map((g, gi) => '<div class="fileira"><div class="ft"><h3 class="tit">' + esc(g[0]) + '<small>' + g[1].length + (g[1].length === 1 ? ' vídeo' : ' vídeos') + '</small></h3>' +
-    '<div class="setas"><button class="pl" style="width:auto;border-radius:99px" data-a="ouvirFila" data-id="' + esc(g[1][0].id) + '" data-grupo="' + esc(g[0]) + '">' + ic('fone') + '<span>Ouvir tudo</span></button><button data-a="rolar" data-v="-1" data-t="t' + gi + '" aria-label="Voltar">' + ic('esq') + '</button><button data-a="rolar" data-v="1" data-t="t' + gi + '" aria-label="Avançar">' + ic('dir') + '</button></div></div>' +
-    '<div class="trilho" id="t' + gi + '">' + g[1].map(v => cartao(v, g[0])).join('') + '</div></div>').join('');
+  return grupos.map((g, gi) => '<div class="fileira"><div class="ft"><h3 class="tit">' + esc(g[0]) + '<small>' + contagem(g[1]) + '</small></h3>' +
+    '<div class="setas">' + (letrasDe(g[0]).length ? '<button class="pl" style="width:auto;border-radius:99px" data-a="letras" data-v="' + esc(g[0]) + '">' + ic('letra') + '<span>Letras</span></button>' : '') + '<button class="pl" style="width:auto;border-radius:99px" data-a="ouvirFila" data-id="' + esc(g[1][0].id) + '" data-grupo="' + esc(g[0]) + '">' + ic('fone') + '<span>Ouvir tudo</span></button><button data-a="rolar" data-v="-1" data-t="t' + gi + '" aria-label="Voltar">' + ic('esq') + '</button><button data-a="rolar" data-v="1" data-t="t' + gi + '" aria-label="Avançar">' + ic('dir') + '</button></div></div>' +
+    '<div class="trilho" id="t' + gi + '">' + (letrasDe(g[0]).length ? cartaoLetras(g[0]) : '') + g[1].map(v => cartao(v, g[0])).join('') + '</div></div>').join('');
+}
+function contagem(lista) {
+  const a = lista.filter(ehAudio).length, v = lista.length - a;
+  return [v ? v + (v === 1 ? ' vídeo' : ' vídeos') : '', a ? a + (a === 1 ? ' áudio' : ' áudios') : ''].filter(Boolean).join(' · ');
 }
 function cartao(v, grupo) {
   const k = cats().indexOf(v.categoria) % 5;
   const t = thumbUrl(v);
+  const so = ehAudio(v);
   const naLista = S.minha.indexOf(v.id) >= 0;
   const alvo = ' data-id="' + esc(v.id) + '" data-grupo="' + esc(grupo) + '"';
-  return '<div class="card c' + k + '"><button class="thumb" data-a="ver"' + alvo + ' aria-label="Assistir ' + esc(v.titulo) + '"><span class="letra">' + esc(v.titulo.charAt(0)) + '</span><span class="rot">' + esc(v.titulo) + '</span>' +
+  return '<div class="card c' + k + '"><button class="thumb' + (so ? ' aud' : '') + '" data-a="' + (so ? 'ouvir' : 'ver') + '"' + alvo + ' aria-label="' + (so ? 'Ouvir ' : 'Assistir ') + esc(v.titulo) + '"><span class="letra">' + esc(v.titulo.charAt(0)) + '</span><span class="rot">' + esc(v.titulo) + '</span>' +
     (t ? '<img src="' + t + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
     (durTxt(v.duracao) ? '<span class="dur">' + durTxt(v.duracao) + '</span>' : '') +
-    (S.vistos.indexOf(v.id) >= 0 ? '<span class="visto">' + ic('ok', 'ic') + 'visto</span>' : '') +
+    (so ? '<span class="selo-aud">' + ic('fone') + 'áudio</span>' : S.vistos.indexOf(v.id) >= 0 ? '<span class="visto">' + ic('ok', 'ic') + 'visto</span>' : '') +
     (S.salvos.indexOf(v.id) >= 0 ? '<span class="salvo">' + ic('ok', 'ic') + 'no celular</span>' : '') +
-    '<span class="play">' + ic('play') + '</span></button><h4>' + esc(v.titulo) + '</h4><p>' + esc([v.categoria, v.etiquetas[0]].filter(Boolean).join(' · ')) + '</p>' +
-    '<div class="cacoes"><button class="mb am" data-a="ver"' + alvo + '>' + ic('play') + 'Assistir</button>' +
-    '<button class="mb" data-a="ouvir"' + alvo + '>' + ic('fone') + 'Ouvir</button>' +
+    '<span class="play">' + ic(so ? 'fone' : 'play') + '</span></button><h4>' + esc(v.titulo) + '</h4><p>' + esc([v.categoria, v.etiquetas.filter(x => x !== 'Áudio')[0]].filter(Boolean).join(' · ')) + '</p>' +
+    '<div class="cacoes">' + (so ? '' : '<button class="mb am" data-a="ver"' + alvo + '>' + ic('play') + 'Assistir</button>') +
+    '<button class="mb' + (so ? ' am' : '') + '" data-a="ouvir"' + alvo + '>' + ic('fone') + 'Ouvir</button>' +
     '<button class="mb ico' + (naLista ? ' on' : '') + '" data-a="lista" data-id="' + esc(v.id) + '" aria-label="' + (naLista ? 'Tirar da minha lista' : 'Pôr na minha lista') + '">' + ic(naLista ? 'heartF' : 'heart') + '</button>' +
-    (v.tamanho <= LEVE && S.salvos.indexOf(v.id) < 0 ? '<button class="mb ico" data-a="salvar" data-id="' + esc(v.id) + '" aria-label="Salvar no celular para ouvir sem internet" title="Salvar no celular">' + ic('down') + '</button>' : '') + '</div></div>';
+    (ehLeve(v) && S.salvos.indexOf(v.id) < 0 ? '<button class="mb ico" data-a="salvar" data-id="' + esc(v.id) + '" aria-label="Salvar no celular para ouvir sem internet" title="Salvar no celular">' + ic('down') + '</button>' : '') + '</div></div>';
+}
+function cartaoLetras(cat) {
+  const n = letrasDe(cat).filter(l => l.ordem > 0).length;
+  return '<div class="card cl-l"><button class="thumb" data-a="letras" data-v="' + esc(cat) + '" aria-label="Ler as letras de ' + esc(cat) + '"><span class="rot">Letras</span><span class="lnh" aria-hidden="true"><i></i><i></i><i></i><i></i></span><small>' + n + (n === 1 ? ' canto' : ' cantos') + '</small></button>' +
+    '<h4>Letras ' + (/a$/i.test(cat) ? 'da ' : 'do ') + esc(cat) + '</h4><p>Para cantar junto, com solo e coro marcados</p>' +
+    '<div class="cacoes"><button class="mb am" data-a="letras" data-v="' + esc(cat) + '">' + ic('letra') + 'Ler as letras</button></div></div>';
+}
+
+/* ---------- letras ---------- */
+const FOLHA = { cat: '', volta: null };
+const letrasDe = cat => (S.d && S.d.letras || []).filter(l => l.categoria === cat);
+function versos(txt) {
+  let h = '', aberto = false;
+  const fecha = () => { if (aberto) { h += '</div>'; aberto = false; } };
+  String(txt).split(/\r?\n/).forEach(l => {
+    const t = l.trim();
+    const quem = t.match(/^\[(solo|coro)\]$/i);
+    if (quem) { fecha(); const q = quem[1].toLowerCase(); h += '<div class="bloco ' + q + '"><span class="quem">' + (q === 'solo' ? 'Solo' : 'Coro') + '</span>'; aberto = true; return; }
+    if (!t) { fecha(); h += '<p aria-hidden="true">&nbsp;</p>'; return; }
+    h += /^\(.*\)$/.test(t) ? '<p class="nota">' + esc(t) + '</p>' : '<p>' + esc(t) + '</p>';
+  });
+  fecha();
+  return h;
+}
+function abrirLetras(cat, manter) {
+  const ls = letrasDe(cat);
+  if (!ls.length) return;
+  const fundo = document.getElementById('folhaFundo'), f = document.getElementById('folha');
+  if (!manter) FOLHA.volta = document.activeElement;
+  FOLHA.cat = cat;
+  const intro = ls.filter(l => l.ordem <= 0), cantos = ls.filter(l => l.ordem > 0);
+  f.innerHTML = '<div class="topo2"><div style="flex:1"><span class="etq a">Letras</span><h2 class="tit" id="folhaT">' + esc(cat) + '</h2></div>' +
+    '<button class="ib aa" data-a="letraAa" aria-pressed="' + f.classList.contains('grande') + '" title="Letra maior">Aa</button>' +
+    '<button class="ib" data-a="letrasFechar" aria-label="Fechar as letras">' + ic('x') + '</button></div>' +
+    (cantos.length > 1 ? '<nav class="indice" aria-label="Cantos">' + cantos.map((l, i) => '<button data-a="letraIr" data-v="c' + i + '">' + (i + 1) + '. ' + esc(l.titulo) + '</button>').join('') + '</nav>' : '') +
+    intro.map(l => '<p class="intro">' + esc(l.letra) + '</p>').join('') +
+    cantos.map((l, i) => '<article class="cancao" id="c' + i + '"><span class="num">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(l.titulo) + '</h3>' + (l.obs ? '<p class="obs">' + esc(l.obs) + '</p>' : '') + '<div class="versos">' + versos(l.letra) + '</div></article>').join('') +
+    '<p class="fim">A música continua tocando enquanto você lê. Feche aqui para voltar aos toques.</p>';
+  fundo.hidden = false;
+  if (!manter) { f.scrollTop = 0; document.body.style.overflow = 'hidden'; f.querySelector('[data-a=letrasFechar]').focus(); }
+}
+function fecharLetras() {
+  document.getElementById('folhaFundo').hidden = true; FOLHA.cat = '';
+  document.body.style.overflow = modal.hidden ? '' : 'hidden';
+  if (FOLHA.volta && FOLHA.volta.focus) try { FOLHA.volta.focus(); } catch (e) {}
 }
 
 /* ---------- playlist do Spotify ---------- */
@@ -686,10 +809,12 @@ function playlist() {
 function abrir(id, origem, silencioso) {
   const v = S.d.videos.find(x => x.id === id);
   if (!v) return;
+  if (ehAudio(v)) return ouvir(id, origem);
   if (!S.fila.length || S.fila.indexOf(id) < 0 || origem) {
     S.fila = origem === 'Minha lista' ? S.d.videos.filter(x => S.minha.indexOf(x.id) >= 0).map(x => x.id)
       : origem === 'filtro' || (origem && cats().indexOf(origem) < 0) ? filtrados().map(x => x.id)
       : S.d.videos.filter(x => x.categoria === v.categoria).map(x => x.id);
+    S.fila = S.fila.filter(fid => !ehAudio(S.d.videos.find(x => x.id === fid)));
     if (S.fila.indexOf(id) < 0) S.fila = [id];
   }
   S.atual = S.fila.indexOf(id);
@@ -727,29 +852,40 @@ function filaPara(id, origem) {
   return f.indexOf(id) < 0 ? [id] : f;
 }
 const CACHE_AUDIO = {};
+const ehAudio = v => v && v.tipo === 'audio';
+// de onde vem o som: o áudio leve gêmeo do vídeo, quando existe; senão o próprio arquivo
+const fonteAudio = v => v.audio && v.audio.id ? v.audio : { id: v.id, tamanho: v.tamanho };
+const ehLeve = v => fonteAudio(v).tamanho <= LEVE;
+const tipoMidia = u => { // descobre pelo começo do arquivo: mp3, m4a ou vídeo
+  if (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) return 'audio/mpeg';
+  if (u[0] === 0xFF && (u[1] & 0xE0) === 0xE0) return 'audio/mpeg';
+  const marca = String.fromCharCode(u[8], u[9], u[10], u[11]);
+  return /M4A|M4B/.test(marca) ? 'audio/mp4' : 'video/mp4';
+};
 const LEVE = 12 * 1048576; // até 12 MB toca só o áudio; maiores abrem o mini player do Drive
 const abrirCache = () => { try { return window.caches ? caches.open('kzj-audio') : Promise.resolve(null); } catch (e) { return Promise.resolve(null); } };
 function carregarAudio(v) {
   if (CACHE_AUDIO[v.id]) return Promise.resolve(CACHE_AUDIO[v.id]);
-  const url = API_URL + '?api=audio&id=' + encodeURIComponent(v.id);
+  const url = API_URL + '?api=audio&id=' + encodeURIComponent(fonteAudio(v).id);
   const decod = b64 => {
     if (!b64 || b64.length < 100) throw new Error('vazio');
     const bin = atob(b64), u = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    return new Blob([u], { type: 'video/mp4' });
+    return new Blob([u], { type: tipoMidia(u) });
   };
   return abrirCache().then(c => c ? c.match(url).then(r => r ? r.blob() : null) : null).catch(() => null)
     .then(b => b || fetch(url).then(r => r.text()).then(decod).then(blob => {
-      abrirCache().then(c => c && c.put(url, new Response(blob, { headers: { 'Content-Type': 'video/mp4' } }))).catch(() => {});
+      abrirCache().then(c => c && c.put(url, new Response(blob, { headers: { 'Content-Type': blob.type } }))).catch(() => {});
       try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
       return blob;
     }))
     .then(blob => { if (S.salvos.indexOf(v.id) < 0) S.salvos.push(v.id); return (CACHE_AUDIO[v.id] = URL.createObjectURL(blob)); });
 }
-function prefetchProx() { const n = S.d.videos.find(x => x.id === O.fila[O.i + 1]); if (n && n.tamanho <= LEVE) carregarAudio(n).catch(() => {}); }
+function prefetchProx() { const n = S.d.videos.find(x => x.id === O.fila[O.i + 1]); if (n && ehLeve(n)) carregarAudio(n).catch(() => {}); }
 function marcarSalvos() {
   abrirCache().then(c => c ? c.keys() : []).then(ks => {
-    S.salvos = ks.map(k => new URL(k.url).searchParams.get('id')).filter(Boolean);
+    const ids = ks.map(k => new URL(k.url).searchParams.get('id')).filter(Boolean);
+    S.salvos = S.d.videos.filter(v => ids.indexOf(fonteAudio(v).id) >= 0).map(v => v.id);
     if (S.salvos.length && S.aba === 'toques' && modal.hidden) render();
   }).catch(() => {});
 }
@@ -765,7 +901,7 @@ function tocarAtual() {
   O.erro = '';
   audio.pause();
   const pedido = O.pedido = (O.pedido || 0) + 1;
-  if (v.tamanho > LEVE) { O.modo = 'drive'; O.carregando = false; }
+  if (!ehLeve(v)) { O.modo = 'drive'; O.carregando = false; }
   else {
     O.modo = 'audio'; O.carregando = true;
     carregarAudio(v).then(url => { if (pedido !== O.pedido) return; O.carregando = false; audio.src = url; audio.play().catch(() => {}); barra(); prefetchProx(); })
@@ -792,10 +928,11 @@ function barra() {
   const sub = O.carregando ? 'Carregando...' : v.categoria + ' · ' + (O.i + 1) + ' de ' + O.fila.length + (O.modo === 'drive' ? ' · vídeo longo' : '');
   ouvinte.innerHTML = (O.modo === 'audio' ? '<div class="prog" data-a="oSeek" title="Toque para avançar ou voltar"><i id="oP"></i></div>' : '') +
     '<div class="lin">' + (LOGO_URL ? '<img src="' + LOGO_URL + '" alt="">' : '') +
-    '<div class="oi" data-a="oVer" title="Assistir este vídeo"><b>' + esc(v.titulo) + '</b><span>' + esc(sub) + '</span></div>' +
+    '<div class="oi"' + (ehAudio(v) ? '' : ' data-a="oVer" title="Assistir este vídeo"') + '><b>' + esc(v.titulo) + '</b><span>' + esc(sub) + '</span></div>' +
     '<div class="oc"><button class="ib" data-a="oPasso" data-v="-1" aria-label="Anterior"' + (O.i <= 0 ? ' disabled style="opacity:.35"' : '') + '>' + ic('esq') + '</button>' +
     (O.modo === 'audio' ? '<button class="ib grande" data-a="oPlay" id="oPlay" aria-label="' + (audio.paused ? 'Tocar' : 'Pausar') + '">' + ic(audio.paused ? 'play' : 'pausa') + '</button>' : '') +
     '<button class="ib" data-a="oPasso" data-v="1" aria-label="Próximo"' + (O.i >= O.fila.length - 1 ? ' disabled style="opacity:.35"' : '') + '>' + ic('dir') + '</button>' +
+    (letrasDe(v.categoria).length ? '<button class="ib" data-a="letras" data-v="' + esc(v.categoria) + '" aria-label="Ver as letras" title="Letras">' + ic('letra') + '</button>' : '') +
     '<button class="ib" data-a="oFechar" aria-label="Fechar">' + ic('x') + '</button></div></div>' +
     (O.modo === 'drive' ? '<div class="mini"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(v.id) + '/preview" allow="autoplay" title="' + esc(v.titulo) + '"></iframe><p>Vídeo longo: toque no play do quadrinho. Ele segue tocando enquanto você navega.</p></div>' : '');
 }
@@ -826,6 +963,10 @@ document.addEventListener('click', ev => {
   else if (a === 'oVer') { const cur = O.fila[O.i]; audio.pause(); abrir(cur, ''); }
   else if (a === 'oFechar') { audio.pause(); audio.removeAttribute('src'); O.fila = []; O.i = -1; O.pedido = (O.pedido || 0) + 1; barra(); }
   else if (a === 'pix') copiarPix();
+  else if (a === 'letras') abrirLetras(v);
+  else if (a === 'letrasFechar') fecharLetras();
+  else if (a === 'letraAa') { const f = document.getElementById('folha'); f.classList.toggle('grande'); el.setAttribute('aria-pressed', f.classList.contains('grande')); LS.set('kzj_letra', f.classList.contains('grande')); }
+  else if (a === 'letraIr') { const c = document.getElementById(v); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (a === 'valor') escolherValor(Number(v));
   else if (a === 'oSeek') { const r = el.getBoundingClientRect(); if (audio.duration) audio.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * audio.duration; }
   else if (a === 'salvar') { const x = S.d.videos.find(y => y.id === id); el.disabled = true; el.style.opacity = .5; carregarAudio(x).then(() => { const r = document.getElementById('resultado'); if (r) r.innerHTML = resultado(); }).catch(() => { el.disabled = false; el.style.opacity = 1; }); }
@@ -848,7 +989,10 @@ document.addEventListener('click', ev => {
   }
 });
 modal.addEventListener('click', ev => { if (ev.target === modal) fechar(); });
+document.getElementById('folhaFundo').addEventListener('click', ev => { if (ev.target.id === 'folhaFundo') fecharLetras(); });
+if (LS.get('kzj_letra', false)) document.getElementById('folha').classList.add('grande');
 document.addEventListener('keydown', ev => {
+  if (!document.getElementById('folhaFundo').hidden) { if (ev.key === 'Escape') fecharLetras(); return; }
   if (modal.hidden) return;
   if (ev.key === 'Escape') fechar();
   else if (ev.key === 'ArrowRight' && S.atual < S.fila.length - 1) abrir(S.fila[S.atual + 1]);
