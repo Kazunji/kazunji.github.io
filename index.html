@@ -436,7 +436,7 @@ function api(fn) {
   return new Promise((ok, erro) => {
     if (DEMO) return setTimeout(() => { try { ok(PREVIA[fn].apply(null, args)); } catch (e) { erro(e); } }, 300);
     if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(erro)[fn].apply(null, args);
-    const q = fn === 'dados' ? 'api=dados' : 'api=uso&acao=' + encodeURIComponent(args[0]) + '&titulo=' + encodeURIComponent(args[1] || '');
+    const q = fn === 'dados' ? 'api=dados' : 'api=uso&acao=' + encodeURIComponent(args[0]) + '&titulo=' + encodeURIComponent(args[1] || '') + '&ap=' + APARELHO;
     const buscar = (tentativa) => {
       const ctl = window.AbortController ? new AbortController() : null;
       const t = ctl ? setTimeout(() => ctl.abort(), fn === 'dados' ? 45000 : 15000) : 0;
@@ -478,6 +478,14 @@ const restoLugar = l => l.split(',').slice(1).join(',').trim();
 
 
 /* ---------- carregar ---------- */
+// código aleatório do navegador, só para contar aparelhos diferentes no painel (não identifica ninguém)
+const APARELHO = (() => { let a = LS.get('kzj_ap', ''); if (!a) { a = Math.random().toString(36).slice(2, 10); LS.set('kzj_ap', a); } return a; })();
+function contarAcesso() {
+  if (DEMO || GAS) return;
+  try { if (sessionStorage.getItem('kzj_visita')) return; sessionStorage.setItem('kzj_visita', '1'); } catch (e) {}
+  const modo = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 'app' : 'site';
+  api('registrarUso', 'abriu', modo + ' · ' + (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'celular' : 'computador')).catch(() => {});
+}
 const CHAVE_DADOS = 'kzj_dados1';
 function prepararDados(r) {
   r.eventos = (r.eventos || []).slice().sort((a, b) => a.inicioISO < b.inicioISO ? -1 : 1);
@@ -487,6 +495,7 @@ function prepararDados(r) {
 }
 /* Abre na hora com o que ficou guardado da última visita e atualiza por trás. Na primeira visita, a página aparece já e a agenda chega em seguida. */
 function carregar() {
+  contarAcesso();
   const guardado = DEMO ? null : LS.get(CHAVE_DADOS, null);
   if (guardado && guardado.ok) { S.d = prepararDados(guardado); montar(); marcarSalvos(); }
   else { S.d = prepararDados({ carregando: true }); montar(); }
